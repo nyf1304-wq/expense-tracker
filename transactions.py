@@ -35,6 +35,39 @@ def format_transaction(transaction):
             f"{amount_text:>10}  "
             f"{transaction['note']}")
 
+def print_transaction_table(transactions, title="Transactions"):
+    """Print list of transactions as table with a total
+    Args:
+        transactions (list): transaction dictionaries to show.
+        title (str): heading printed above the table.
+    """
+    print(f"\n--- {title} ---")
+
+    if not transactions:
+        print("  No transactions to show.")
+        return
+
+    header = f"  {'ID':>4}  {'Date':<10}  {'Category':<10}  {'Amount':>10}  Note"
+    divider = "  " + "-" * (len(header) - 2 - len("Note") + NOTE_WIDTH)
+    print(header)
+    print(divider)
+
+    for t in transactions:
+        amount_text = f"{CURRENCY}{t['amount']:.2f}"
+        note = t["note"]
+        if len(note) > NOTE_WIDTH:
+            note = note[:NOTE_WIDTH - 3] + "..."
+        print(f"  {t['id']:>4}  {t['date']:<10}  {t['category']:<10}  "
+              f"{amount_text:>10}  {note}")
+
+    total = sum(t["amount"] for t in transactions)
+    print(divider)
+    print(f"  {len(transactions)} transaction(s), total {CURRENCY}{total:.2f}")
+
+def view_all_transactions(data):
+    """Show stored transaction in the order added"""
+    print_transaction_table(data["transactions"], "All transactions")
+
 def add_transaction(data):
     """Ask user for the details of a new transaction and store it"""
     print("\n--- Add transaction ---")
