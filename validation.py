@@ -32,7 +32,7 @@ def get_non_empty(prompt, default=None):
     while True:
         text = input(prompt).strip()
         if text:
-            returns text
+            return text
         if default is not None:
             return default
         print("  Error: this field cannot be empty. Try again.")
