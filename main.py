@@ -1,8 +1,9 @@
 """
 Shows the main menu and passes user choice to correct feature
 """
+from transactions import add_transaction
 
-APP_TITLE = "PERSONAL EXPENSE & BUDGET TRACKER"
+APP_TITLE = "PERSONAL EXPENSE and BUDGET TRACKER"
 
 # Menu options shown to the user
 MENU_OPTIONS = {
@@ -16,6 +17,10 @@ MENU_OPTIONS = {
     "8": "Show charts",
     "9": "Import / export CSV",
     "0": "Save and exit",
+}
+
+MENU_ACTIONS = {
+    "1": add_transaction,
 }
 
 def create_empty_data():
@@ -64,7 +69,12 @@ def handle_choice(choice, data):
     if choice == "0":
         return False
 
-    feature_not_ready(MENU_OPTIONS[choice])
+    action = MENU_ACTIONS.get(choice)
+    if action is None:
+        # This option has not been built yet.
+        feature_not_ready(MENU_OPTIONS[choice])
+    else:
+        action(data)
     return True
 
 def main():
