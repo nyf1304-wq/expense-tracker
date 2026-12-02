@@ -81,9 +81,4 @@ def main():
     print("\nGoodbye!")
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (KeyboardInterrupt, EOFError):
-        # Ctrl+C (or Ctrl+D / Ctrl+Z) should close the program cleanly,
-        # not show a traceback.
-        print("\n\nProgram closed by user. Goodbye!")
+    main()
