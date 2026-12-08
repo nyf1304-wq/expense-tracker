@@ -1,8 +1,10 @@
 """
 Shows the main menu and passes user choice to correct feature
 """
+from storage import load_data, save_data
 from transactions import (add_transaction, edit_or_delete_transaction,
                           view_all_transactions)
+from validation import get_yes_no
 
 APP_TITLE = "PERSONAL EXPENSE and BUDGET TRACKER"
 
@@ -22,10 +24,6 @@ MENU_ACTIONS = {
     "2": view_all_transactions,
     "3": edit_or_delete_transaction,
 }
-
-def create_empty_data():
-    """Return empty application state"""
-    return {"transactions": []}
 
 def show_banner():
     """Print program title"""
@@ -56,22 +54,19 @@ def feature_not_ready(name):
     """Placeholder for menu options so far"""
     print(f"  '{name}' to be added.")
 
+def save_and_exit(data):
+    """Save data before exiting"""
+    if save_data(data):
+        return True
+    return get_yes_no("Saving failed. Exit anyway and lose your changes?")
+
 def handle_choice(choice, data):
-    """Run feature that matches user menu choice.
-
-    Args:
-        choice (str): a valid key from MENU_OPTIONS.
-        data (dict): the application state.
-
-    Returns:
-        bool: False if the user chose to exit, otherwise True.
-    """
+    """Run feature that matches user menu choice"""
     if choice == "0":
-        return False
+        return not save_and_exit(data)
 
     action = MENU_ACTIONS.get(choice)
     if action is None:
-        # This option has not been built yet.
         feature_not_ready(MENU_OPTIONS[choice])
     else:
         action(data)
@@ -79,8 +74,8 @@ def handle_choice(choice, data):
 
 def main():
     """Start program"""
-    data = create_empty_data()
     show_banner()
+    data = load_data()
 
     running = True
     while running:
