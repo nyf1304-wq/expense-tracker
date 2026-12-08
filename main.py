@@ -12,11 +12,8 @@ MENU_OPTIONS = {
     "2": "View all transactions",
     "3": "Edit / delete transaction",
     "4": "Sort transactions",
-    "5": "Search transactions",
-    "6": "Monthly summary",
-    "7": "Set budgets",
-    "8": "Show charts",
-    "9": "Import / export CSV",
+    "5": "Monthly summary",
+    "6": "Show chart",
     "0": "Save and exit",
 }
 
@@ -28,7 +25,7 @@ MENU_ACTIONS = {
 
 def create_empty_data():
     """Return empty application state"""
-    return {"transactions": [], "budgets": {}}
+    return {"transactions": []}
 
 def show_banner():
     """Print program title"""
@@ -50,10 +47,10 @@ def get_menu_choice():
         str: a key from MENU_OPTIONS
     """
     while True:
-        choice = input("\nChoose an option (0-9): ").strip()
+        choice = input("\nChoose an option (0-6): ").strip()
         if choice in MENU_OPTIONS:
             return choice
-        print("  Error: please enter a number from 0 to 9.")
+        print("  Error: please enter a number from 0 to 6.")
 
 def feature_not_ready(name):
     """Placeholder for menu options so far"""

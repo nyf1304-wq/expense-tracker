@@ -19,24 +19,6 @@ def is_valid_date(text):
     except (ValueError, TypeError):
         return False
 
-def get_non_empty(prompt, default=None):
-    """Ask for text no blanks.
-    
-    Args:
-        prompt (str): message shown to user.
-        default (str | None): returned if user presses Enter.
-
-    Returns:
-        str: the text entered
-    """
-    while True:
-        text = input(prompt).strip()
-        if text:
-            return text
-        if default is not None:
-            return default
-        print("  Error: this field cannot be empty. Try again.")
-
 def get_float(prompt, min_value=None, max_value=None, default=None):
     """Ask for num in range optional
 
