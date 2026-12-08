@@ -1,7 +1,8 @@
 """
 Shows the main menu and passes user choice to correct feature
 """
-from transactions import add_transaction, view_all_transactions
+from transactions import (add_transaction, edit_or_delete_transaction,
+                          view_all_transactions)
 
 APP_TITLE = "PERSONAL EXPENSE and BUDGET TRACKER"
 
@@ -22,6 +23,7 @@ MENU_OPTIONS = {
 MENU_ACTIONS = {
     "1": add_transaction,
     "2": view_all_transactions,
+    "3": edit_or_delete_transaction,
 }
 
 def create_empty_data():
