@@ -40,6 +40,6 @@ def save_data(data, path=DATA_FILE):
         print(f"  Error: could not save data ({error}).")
         return False
 
-    print(f"  Saved {len(data['transactions'])} transaction(s) "
+    print(f"  Saved {len(data['transactions'])} transaction "
           f"to {os.path.basename(path)}.")
     return True

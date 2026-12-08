@@ -7,7 +7,6 @@ from validation import (get_amount, get_choice, get_date, get_int,
 
 CATEGORIES = ("Food", "Transport", "Bills", "Fun", "Other")
 CURRENCY = "$"
-NOTE_WIDTH = 30
 
 def next_id(transactions):
     """
@@ -17,16 +16,6 @@ def next_id(transactions):
     if not transactions:
         return 1
     return max(t["id"] for t in transactions) + 1
-
-def create_transaction(transaction_id, date, amount, category, note=""):
-    """Build transaction dictionary from validated values"""
-    return {
-        "id": transaction_id,
-        "date": date,
-        "amount": round(float(amount), 2),
-        "category": category,
-        "note": note.strip(),
-    }
 
 def format_transaction(transaction):
     """Return transaction as one line for display."""
@@ -49,21 +38,18 @@ def print_transaction_table(transactions, title="Transactions"):
         return
 
     header = f"  {'ID':>4}  {'Date':<10}  {'Category':<10}  {'Amount':>10}  Note"
-    divider = "  " + "-" * (len(header) - 2 - len("Note") + NOTE_WIDTH)
+    divider = "  ----"
     print(header)
     print(divider)
 
     for t in transactions:
         amount_text = f"{CURRENCY}{t['amount']:.2f}"
-        note = t["note"]
-        if len(note) > NOTE_WIDTH:
-            note = note[:NOTE_WIDTH - 3] + "..."
         print(f"  {t['id']:>4}  {t['date']:<10}  {t['category']:<10}  "
-              f"{amount_text:>10}  {note}")
+              f"{amount_text:>10}  {t['note']}")
 
     total = sum(t["amount"] for t in transactions)
     print(divider)
-    print(f"  {len(transactions)} transaction(s), total {CURRENCY}{total:.2f}")
+    print(f"  {len(transactions)} transaction, total {CURRENCY}{total:.2f}")
 
 def view_all_transactions(data):
     """Show stored transaction in the order added"""
@@ -78,8 +64,13 @@ def add_transaction(data):
     category = get_choice("Category", CATEGORIES)
     note = input("Note (optional): ").strip()
 
-    transaction = create_transaction(next_id(data["transactions"]),
-                                     date, amount, category, note)
+    transaction = {
+        "id": next_id(data["transactions"]),
+        "date": date,
+        "amount": amount,
+        "category": category,
+        "note": note,
+    }
     data["transactions"].append(transaction)
 
     print(f"\n  Added {format_transaction(transaction)}")
@@ -99,8 +90,9 @@ def ask_for_transaction(transactions, action):
                              min_value=1)
     transaction = find_transaction_by_id(transactions, transaction_id)
     if transaction is None:
-        print(f"  No transaction with ID {transaction_id}. "
-              "Use option 2 to see all IDs.")
+        note = input(f"Note [{transaction['note']}]: ").strip()
+        if note:
+            transaction["note"] = note
     return transaction
 
 def edit_transaction(data):
@@ -157,3 +149,42 @@ def edit_or_delete_transaction(data):
         edit_transaction(data)
     elif choice == 2:
         delete_transaction(data)
+
+def get_date_value(transaction):
+    return transaction["date"]
+
+def get_amount_value(transaction):
+    return transaction["amount"]
+
+def get_category_value(transaction):
+    return transaction["category"]
+
+def sort_transactions(data):
+    """Show transactions sorted by date, amount or category"""
+    if not data["transactions"]:
+        print("\n  There are no transactions to sort yet.")
+        return
+
+    print("\n--- Sort transactions ---")
+    print(" 1. By date")
+    print(" 2. By amount")
+    print(" 3. By category")
+    field_choice = get_int("Sort by (1-3): ", min_value=1, max_value=3)
+
+    if field_choice == 1:
+        field, sort_key = "date", get_date_value
+    elif field_choice == 2:
+        field, sort_key = "amount", get_amount_value
+    else:
+        field, sort_key = "category", get_category_value
+
+    print(" 1. Ascending (oldest / smallest / A first)")
+    print(" 2. Descending (newest / largest / Z first)")
+    order_choice = get_int("Order (1-2): ", min_value=1, max_value=2)
+    descending = order_choice == 2
+
+    sorted_list = sorted(data["transactions"],
+                         key=sort_key, reverse=descending)
+
+    direction = "descending" if descending else "ascending"
+    print_transaction_table(sorted_list, f"Sorted by {field} ({direction})")

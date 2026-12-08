@@ -9,7 +9,7 @@ and viewing spending summaries and charts. (Full description to follow.)
 
 ## Libraries used
 - matplotlib
-- Standard library: json, csv, datetime, os, shutil, unittest
+- Standard library: json, datetime, os, unittest
 
 ## Installation
 [To be completed]

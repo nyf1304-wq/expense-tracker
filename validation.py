@@ -2,12 +2,9 @@
 Input helpers
 """
 
-import math
 from datetime import date, datetime
 
 DATE_FORMAT = "%Y-%m-%d"
-MAX_AMOUNT = 1_000_000
-
 
 def is_valid_date(text):
     """Return True if real date in YYYY-MM-DD format
@@ -19,18 +16,8 @@ def is_valid_date(text):
     except (ValueError, TypeError):
         return False
 
-def get_float(prompt, min_value=None, max_value=None, default=None):
-    """Ask for num in range optional
-
-    Args:
-        prompt (str): message shown to user
-        min_value (float | None): min allowed value
-        max_value (float | None): max allowed value
-        default (float | None): returned if user presses Enter
-
-    Returns:
-        float: number entered rounded to 2 decimal
-    """
+def get_amount(prompt, default=None):
+    """Ask for a money amount greater than zero"""
     while True:
         text = input(prompt).strip()
 
@@ -43,19 +30,10 @@ def get_float(prompt, min_value=None, max_value=None, default=None):
             print("  Error: please enter a number (e.g. 12.50). Try again.")
             continue
 
-        if math.isnan(value) or math.isinf(value):
-            print("  Error: please enter a normal number. Try again.")
-        elif min_value is not None and value < min_value:
-            print(f"  Error: the value must be at least {min_value}. Try again.")
-        elif max_value is not None and value > max_value:
-            print(f"  Error: the value must be at most {max_value}. Try again.")
+        if value <= 0:
+            print("  Error: the amount must be more than 0. Try again.")
         else:
             return round(value, 2)
-
-def get_amount(prompt, default=None):
-    """Ask for a money amount +ive and below MAX_AMOUNT."""
-    return get_float(prompt, min_value=0.01, max_value=MAX_AMOUNT,
-                     default=default)
 
 def get_int(prompt, min_value=None, max_value=None):
     """Ask for whole number within an optional range.

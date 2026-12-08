@@ -3,7 +3,7 @@ Shows the main menu and passes user choice to correct feature
 """
 from storage import load_data, save_data
 from transactions import (add_transaction, edit_or_delete_transaction,
-                          view_all_transactions)
+                          sort_transactions, view_all_transactions)
 from validation import get_yes_no
 
 APP_TITLE = "PERSONAL EXPENSE and BUDGET TRACKER"
@@ -23,6 +23,7 @@ MENU_ACTIONS = {
     "1": add_transaction,
     "2": view_all_transactions,
     "3": edit_or_delete_transaction,
+    "4": sort_transactions,
 }
 
 def show_banner():
@@ -39,11 +40,7 @@ def show_menu():
         print(f" {key}. {description}")
 
 def get_menu_choice():
-    """Ask user for a menu option until valid
-
-    Returns:
-        str: a key from MENU_OPTIONS
-    """
+    """Ask user for a menu option until valid"""
     while True:
         choice = input("\nChoose an option (0-6): ").strip()
         if choice in MENU_OPTIONS:
@@ -82,8 +79,6 @@ def main():
         show_menu()
         choice = get_menu_choice()
         running = handle_choice(choice, data)
-
-    print("\nGoodbye!")
 
 if __name__ == "__main__":
     main()
