@@ -6,6 +6,7 @@ from transactions import (add_transaction, edit_or_delete_transaction,
                           sort_transactions, view_all_transactions)
 from validation import get_yes_no
 from reports import show_monthly_summary
+from charts import show_category_chart
 
 APP_TITLE = "PERSONAL EXPENSE and BUDGET TRACKER"
 
@@ -26,6 +27,7 @@ MENU_ACTIONS = {
     "3": edit_or_delete_transaction,
     "4": sort_transactions,
     "5": show_monthly_summary,
+    "6": show_category_chart,
 }
 
 def show_banner():
@@ -49,10 +51,6 @@ def get_menu_choice():
             return choice
         print("  Error: please enter a number from 0 to 6.")
 
-def feature_not_ready(name):
-    """Placeholder for menu options so far"""
-    print(f"  '{name}' to be added.")
-
 def save_and_exit(data):
     """Save data before exiting"""
     if save_data(data):
@@ -60,15 +58,11 @@ def save_and_exit(data):
     return get_yes_no("Saving failed. Exit anyway and lose your changes?")
 
 def handle_choice(choice, data):
-    """Run feature that matches user menu choice"""
     if choice == "0":
         return not save_and_exit(data)
 
-    action = MENU_ACTIONS.get(choice)
-    if action is None:
-        feature_not_ready(MENU_OPTIONS[choice])
-    else:
-        action(data)
+    action = MENU_ACTIONS[choice]
+    action(data)
     return True
 
 def main():
