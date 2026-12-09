@@ -5,6 +5,7 @@ from storage import load_data, save_data
 from transactions import (add_transaction, edit_or_delete_transaction,
                           sort_transactions, view_all_transactions)
 from validation import get_yes_no
+from reports import show_monthly_summary
 
 APP_TITLE = "PERSONAL EXPENSE and BUDGET TRACKER"
 
@@ -24,6 +25,7 @@ MENU_ACTIONS = {
     "2": view_all_transactions,
     "3": edit_or_delete_transaction,
     "4": sort_transactions,
+    "5": show_monthly_summary,
 }
 
 def show_banner():
